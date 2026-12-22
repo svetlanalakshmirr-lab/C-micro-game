@@ -67,9 +67,12 @@ static void show_instructions(void) {
     printf("              LAMBS & TIGERS\n");
     printf("============================================\n\n");
     printf("A two-player strategy game played in the terminal.\n\n");
-    printf("OBJECTIVE\n");
-    printf("  GOATS: Trap all three tigers so that no tiger can move.\n");
-    printf("  TIGERS: Capture five goats.\n\n");
+    printf("HOW TO WIN AND LOSE\n");
+    printf("  GOAT PLAYER WINS: Trap all three tigers so none has a\n");
+    printf("    legal move. The tiger player then loses.\n");
+    printf("  TIGER PLAYER WINS: Capture five goats. The goat player\n");
+    printf("    then loses.\n");
+    printf("  A game ends immediately when either win condition is met.\n\n");
     printf("RULES\n");
     printf("  1. Three tigers are placed on the board at the start.\n");
     printf("  2. The goat player moves first and places one goat on\n");
