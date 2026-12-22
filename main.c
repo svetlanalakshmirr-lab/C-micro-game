@@ -170,9 +170,12 @@ static int receive_line(socket_t s, char *buffer, int capacity) {
 
 static void send_state(socket_t peer, int turn, int result) {
     char line[BUFFER_SIZE];
+    char cells[POINTS + 1];
+    memcpy(cells, board, POINTS);
+    cells[POINTS] = '\0';
     snprintf(line, sizeof(line), "STATE %d %d %d %s %s\n", goats_placed,
              goats_captured, turn, result == GOATS_WON ? "GOATS" :
-             result == TIGERS_WON ? "TIGERS" : "PLAYING", board);
+             result == TIGERS_WON ? "TIGERS" : "PLAYING", cells);
     (void)send_line(peer, line);
 }
 
